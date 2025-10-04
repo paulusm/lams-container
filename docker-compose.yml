@@ -1,0 +1,38 @@
+
+
+services: 
+  
+  db:
+    image: mysql:8.0.43-bookworm
+    restart: unless-stopped
+    volumes:
+      - lams-data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: FunkyColdRibena
+      MYSQL_DATABASE: lams
+      MYSQL_USER: lams
+      MYSQL_PASSWORD: awkwardFox
+    ports:
+      - "3306:3306"
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    ports:
+      - "8080:8080"
+      - "9990:9990"
+
+    # Make it interactive to see logs
+    stdin_open: true
+    tty: true
+
+    command: >
+      sh -c "cd /opt/lams/lams_build &&
+      ant deploy-lams &&
+      /opt/lams/wildfly-14.0/bin/standalone.sh -Djboss.bind.address=0.0.0.0 -Djboss.bind.address.management=0.0.0.0"
+    links:
+      - db
+
+volumes:
+  lams-data:
