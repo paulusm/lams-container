@@ -8,7 +8,7 @@
   "repository": "https://github.com/paulusm/lams-docker",
   "scripts": {
     "dokku": {
-      "predeploy": "cd lams_build && ant deploy-lams"
+      "predeploy": "cd /opt/lams/lams_build && ant deploy-lams"
     }
   },
   "env": {}
