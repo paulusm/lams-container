@@ -16,7 +16,8 @@ RUN wget https://github.com/sass/dart-sass/releases/download/1.93.2/dart-sass-1.
     rm dart-sass-1.93.2-linux-x64.tar.gz
 
 ADD . opt/lams
-WORKDIR /opt/lams/lambs_build
 
 EXPOSE 8080
 EXPOSE 9990
+
+CMD ["/opt/lams/wildfly-14.0/bin/standalone.sh", "-b", "0.0.0.0"]

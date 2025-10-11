@@ -1,0 +1,15 @@
+{
+  "name": "LAMS for Dokku",
+  "description": "Team-Based Learning Activity Management System",
+  "keywords": [
+    "tbl",
+    "jboss"
+  ],
+  "repository": "https://github.com/paulusm/lams-docker",
+  "scripts": {
+    "dokku": {
+      "predeploy": "cd lams_build && ant deploy-lams"
+    }
+  },
+  "env": {}
+}
